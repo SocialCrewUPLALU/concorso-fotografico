@@ -31,7 +31,7 @@ export default function Home({ setCurrentView }) {
         </div>
       </div>
 
-      <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
           <div className="h-12 w-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-4">
             <Camera className="h-6 w-6" />
