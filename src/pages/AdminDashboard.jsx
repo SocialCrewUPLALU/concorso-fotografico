@@ -1,11 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { db, collection, getDocs, addDoc, deleteDoc, doc, serverTimestamp } from '../firebase/config';
-import { PlusCircle, Shield, Trash2, Users, Trophy, FolderOpen } from 'lucide-react';
+import { PlusCircle, Shield, Trash2, Users, Trophy, FolderOpen, Filter } from 'lucide-react';
 
 const THEMES = ["Edifici / Costruzioni", "Natura", "Luce", "Gioia", "Strade / Sentieri"];
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState("manage"); // "manage" | "ranking"
+  const [selectedRankingTheme, setSelectedRankingTheme] = useState("Tutte"); // "Tutte" o uno dei temi
   const [photos, setPhotos] = useState([]);
   const [votes, setVotes] = useState([]);
   const [title, setTitle] = useState("");
@@ -52,7 +53,7 @@ export default function AdminDashboard() {
     }));
   }, [photos, votes]);
 
-  // Foto suddivise per tema
+  // Foto suddivise per tema (per la gestione)
   const photosByTheme = useMemo(() => {
     return THEMES.reduce((acc, t) => {
       acc[t] = photosWithRealVotes.filter(p => p.theme === t);
@@ -60,10 +61,14 @@ export default function AdminDashboard() {
     }, {});
   }, [photosWithRealVotes]);
 
-  // Classifica ordinata per numero di voti decrescente
-  const rankedPhotos = useMemo(() => {
-    return [...photosWithRealVotes].sort((a, b) => b.realVotes - a.realVotes);
-  }, [photosWithRealVotes]);
+  // Classifica filtrata in base alla tab selezionata (Generale o per Tema specifico)
+  const filteredRankedPhotos = useMemo(() => {
+    let list = photosWithRealVotes;
+    if (selectedRankingTheme !== "Tutte") {
+      list = list.filter(p => p.theme === selectedRankingTheme);
+    }
+    return [...list].sort((a, b) => b.realVotes - a.realVotes);
+  }, [photosWithRealVotes, selectedRankingTheme]);
 
   // Compressione automatica immagine dal PC
   const handleImageChange = (e) => {
@@ -170,12 +175,12 @@ export default function AdminDashboard() {
               activeTab === "ranking" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            <Trophy className="w-4 h-4 mr-2" /> Classifica ({rankedPhotos.length})
+            <Trophy className="w-4 h-4 mr-2" /> Classifiche ({photosWithRealVotes.length})
           </button>
         </div>
       </div>
 
-      {/* SCHEDA 1: GESTIONE FOTO (SUDDIVISE PER TEMA) E VOTANTI */}
+      {/* SCHEDA 1: GESTIONE FOTO E VOTANTI */}
       {activeTab === "manage" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Form Caricamento Foto da PC */}
@@ -324,20 +329,53 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* SCHEDA 2: CLASSIFICA GENERALE DELLE FOTO */}
+      {/* SCHEDA 2: CLASSIFICHE (GENERALE E PER TEMO) */}
       {activeTab === "ranking" && (
         <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="text-2xl font-bold text-slate-800 flex items-center">
-                <Trophy className="mr-2.5 h-6 w-6 text-amber-500" /> Classifica Generale Fotografie
+                <Trophy className="mr-2.5 h-6 w-6 text-amber-500" /> Classifiche Concorso
               </h2>
               <p className="text-sm text-slate-500 mt-1">
-                Ordinata dal punteggio più alto in base ai voti attualmente registrati ({votes.length} schede valide)
+                Visualizza la classifica generale o filtra per ciascuno dei temi disponibili.
               </p>
             </div>
           </div>
 
+          {/* Filtro Temi per le Classifiche */}
+          <div className="mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <div className="flex items-center space-x-2 text-xs font-semibold text-slate-600 uppercase mb-2">
+              <Filter className="w-4 h-4 text-indigo-600" /> <span>Seleziona Categoria Classifica</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setSelectedRankingTheme("Tutte")}
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                  selectedRankingTheme === "Tutte"
+                    ? "bg-indigo-600 text-white shadow-sm"
+                    : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                }`}
+              >
+                🏆 Classifica Generale
+              </button>
+              {THEMES.map(t => (
+                <button
+                  key={t}
+                  onClick={() => setSelectedRankingTheme(t)}
+                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                    selectedRankingTheme === t
+                      ? "bg-indigo-600 text-white shadow-sm"
+                      : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Tabella Classifica Filtrata */}
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -351,7 +389,7 @@ export default function AdminDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {rankedPhotos.map((photo, index) => (
+                {filteredRankedPhotos.map((photo, index) => (
                   <tr key={photo.id} className="border-b hover:bg-slate-50 transition">
                     <td className="p-4 text-center font-bold">
                       {index === 0 && <span className="inline-block w-8 h-8 leading-8 rounded-full bg-amber-100 text-amber-700">1°</span>}
@@ -377,10 +415,10 @@ export default function AdminDashboard() {
                     </td>
                   </tr>
                 ))}
-                {rankedPhotos.length === 0 && (
+                {filteredRankedPhotos.length === 0 && (
                   <tr>
                     <td colSpan="6" className="p-8 text-center text-slate-400">
-                      Nessuna fotografia presente nel concorso.
+                      Nessuna fotografia presente per questa categoria.
                     </td>
                   </tr>
                 )}
