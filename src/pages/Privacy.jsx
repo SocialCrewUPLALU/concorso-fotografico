@@ -2,7 +2,7 @@ export default function Privacy() {
   return (
     <div className="max-w-3xl mx-auto p-6 sm:p-10 bg-white rounded-3xl border-2 border-slate-900 my-10">
       <h1 className="text-3xl font-black text-slate-900 mb-4">Norme sulla Privacy</h1>
-      <p className="text-sm text-slate-600 mb-6">Ultimo aggiornamento: Novembre 2026</p>
+      <p className="text-sm text-slate-600 mb-6">Ultimo aggiornamento: 05 Dicembre 2026</p>
 
       <div className="space-y-4 text-slate-800 text-sm leading-relaxed">
         <p>

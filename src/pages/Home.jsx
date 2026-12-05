@@ -5,13 +5,14 @@ export default function Home({ setCurrentView }) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="text-center max-w-3xl mx-auto">
         <span className="bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
-          Concorso Fotografico Paesano
+          Concorso Fotografico
         </span>
         <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-          Racconta il tuo paese attraverso gli scatti
+          Racconta attraverso gli scatti
         </h1>
         <p className="mt-6 text-lg text-slate-600">
-          Esplora le bellezze, la natura, le strade e la gioia della nostra comunità. Sfoglia la galleria e vota le tue fotografie preferite suddivise nei cinque temi ufficiali.
+          Esplora le bellezze, la natura, le strade e la gioia che ti circonda.
+          Sfoglia la galleria e vota le tue fotografie preferite suddivise nei cinque temi.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
@@ -35,7 +36,7 @@ export default function Home({ setCurrentView }) {
           <div className="h-12 w-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-4">
             <Camera className="h-6 w-6" />
           </div>
-          <h3 className="text-xl font-bold text-slate-800">5 Temi Ufficiali</h3>
+          <h3 className="text-xl font-bold text-slate-800">I 5 Temi</h3>
           <p className="mt-2 text-slate-600 text-sm">Edifici, Natura, Luce, Gioia e Strade/Sentieri raccontati dagli obiettivi dei partecipanti.</p>
         </div>
 
@@ -43,16 +44,8 @@ export default function Home({ setCurrentView }) {
           <div className="h-12 w-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
             <Award className="h-6 w-6" />
           </div>
-          <h3 className="text-xl font-bold text-slate-800">Voto Consapevole</h3>
+          <h3 className="text-xl font-bold text-slate-800">Voto</h3>
           <p className="mt-2 text-slate-600 text-sm">Seleziona 3 fotografie per ciascun tema (15 scatti in totale) e conferma la tua scelta in modo definitivo.</p>
-        </div>
-
-        <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
-          <div className="h-12 w-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mb-4">
-            <Calendar className="h-6 w-6" />
-          </div>
-          <h3 className="text-xl font-bold text-slate-800">Trasparenza e Sicurezza</h3>
-          <p className="mt-2 text-slate-600 text-sm">Accesso protetto tramite Google Account e votazioni gestite in modo sicuro tramite regole server-side.</p>
         </div>
       </div>
     </div>

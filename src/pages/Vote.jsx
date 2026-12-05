@@ -116,7 +116,10 @@ export default function Vote() {
       <div className="max-w-md mx-auto px-4 py-20 text-center">
         <AlertCircle className="h-12 w-12 text-amber-500 mx-auto mb-4" />
         <h2 className="text-2xl font-bold text-slate-800">Accesso Richiesto</h2>
-        <p className="text-slate-600 mt-2">Per accedere all'area di votazione è necessario effettuare l'accesso con il proprio account Google dalla barra in alto.</p>
+        <p className="text-slate-600 mt-2">Per accedere all'area di votazione è necessario effettuare l'accesso con l'account Google.</p>
+        <button onClick={handleLogin} className="bg-indigo-600 text-white px-4 py-2 rounded-xl font-medium hover:bg-indigo-700 transition">
+          Accedi con Google
+        </button>
       </div>
     );
   }
@@ -135,7 +138,7 @@ export default function Vote() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="bg-indigo-900 text-white p-6 rounded-2xl mb-8 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Espprimi le tue preferenze</h1>
+          <h1 className="text-2xl font-bold">Esprimi le tue preferenze</h1>
           <p className="text-indigo-200 text-sm mt-1">Seleziona 3 fotografie per ciascuno dei 5 temi (Totale: 15 foto).</p>
         </div>
         <div className="bg-indigo-800 px-4 py-2 rounded-xl text-center">
