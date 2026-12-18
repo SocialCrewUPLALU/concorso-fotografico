@@ -104,20 +104,20 @@ export default function AdminDashboard() {
 
   const handleAddPhoto = async (e) => {
     e.preventDefault();
-    if (!title || !photographer || !imageBase64) {
-      alert("Compila tutti i campi obbligatori e seleziona un'immagine dal PC.");
+    if (!title.trim()) {
+      alert("Inserisci almeno il titolo della fotografia.");
       return;
     }
 
     setLoading(true);
     try {
       await addDoc(collection(db, "photos"), {
-        title,
-        photographer,
-        classGroup,
-        theme,
-        description,
-        imageUrl: imageBase64,
+        title: title.trim(),
+        photographer: photographer.trim() || "",
+        classGroup: classGroup.trim() || "",
+        theme: theme || "",
+        description: description.trim() || "",
+        imageUrl: imageBase64 || "",
         voteCount: 0,
         createdAt: serverTimestamp()
       });
@@ -184,45 +184,92 @@ export default function AdminDashboard() {
       {activeTab === "manage" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Form Caricamento Foto da PC */}
-          <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100 lg:col-span-1 h-fit">
-            <h2 className="text-xl font-bold text-slate-800 mb-4 flex items-center">
-              <PlusCircle className="mr-2 h-5 w-5 text-indigo-600" /> Carica da PC
+          <div className="vintage-card p-6 lg:col-span-1 h-fit">
+            <h2 className="text-xl font-bold text-[#2C2623] mb-4 flex items-center uppercase tracking-wide">
+              <PlusCircle className="mr-2 h-5 w-5 text-[#B45309]" /> Carica da PC
             </h2>
 
             <form onSubmit={handleAddPhoto} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">Titolo</label>
-                <input type="text" value={title} onChange={e => setTitle(e.target.value)} className="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" required />
+                <label className="block text-xs font-bold text-[#5C5046] uppercase mb-1 font-mono">
+                  Titolo *
+                </label>
+                <input
+                  type="text"
+                  value={title}
+                  onChange={e => setTitle(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFFDF8] border-2 border-[#2C2623] focus:outline-none focus:ring-2 focus:ring-[#B45309]"
+                  required
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">Nome Fotografo</label>
-                <input type="text" value={photographer} onChange={e => setPhotographer(e.target.value)} className="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" required />
+                <label className="block text-xs font-bold text-[#5C5046] uppercase mb-1 font-mono">
+                  Nome Fotografo (opzionale)
+                </label>
+                <input
+                  type="text"
+                  value={photographer}
+                  onChange={e => setPhotographer(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFFDF8] border-2 border-[#2C2623] focus:outline-none focus:ring-2 focus:ring-[#B45309]"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">Classe Scolastica</label>
-                <input type="text" value={classGroup} onChange={e => setClassGroup(e.target.value)} className="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                <label className="block text-xs font-bold text-[#5C5046] uppercase mb-1 font-mono">
+                  Classe Scolastica (opzionale)
+                </label>
+                <input
+                  type="text"
+                  value={classGroup}
+                  onChange={e => setClassGroup(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFFDF8] border-2 border-[#2C2623] focus:outline-none focus:ring-2 focus:ring-[#B45309]"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">Tema</label>
-                <select value={theme} onChange={e => setTheme(e.target.value)} className="w-full px-3 py-2 border rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <label className="block text-xs font-bold text-[#5C5046] uppercase mb-1 font-mono">
+                  Tema (opzionale)
+                </label>
+                <select
+                  value={theme}
+                  onChange={e => setTheme(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFFDF8] border-2 border-[#2C2623] focus:outline-none focus:ring-2 focus:ring-[#B45309]"
+                >
+                  <option value="">Nessun tema</option>
                   {THEMES.map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">Seleziona Immagine dal PC</label>
-                <input type="file" accept="image/*" onChange={handleImageChange} className="w-full px-3 py-2 border rounded-xl text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" required />
+                <label className="block text-xs font-bold text-[#5C5046] uppercase mb-1 font-mono">
+                  Seleziona Immagine dal PC (opzionale)
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                  className="w-full px-3 py-2 bg-[#FFFDF8] border-2 border-[#2C2623] text-sm file:mr-4 file:py-1.5 file:px-3 file:border-2 file:border-[#2C2623] file:text-xs file:font-bold file:uppercase file:bg-[#EAE0D5] file:text-[#2C2623] hover:file:bg-[#D6CCC2] file:cursor-pointer"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">Descrizione</label>
-                <textarea value={description} onChange={e => setDescription(e.target.value)} className="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" rows="2"></textarea>
+                <label className="block text-xs font-bold text-[#5C5046] uppercase mb-1 font-mono">
+                  Descrizione (opzionale)
+                </label>
+                <textarea
+                  value={description}
+                  onChange={e => setDescription(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFFDF8] border-2 border-[#2C2623] focus:outline-none focus:ring-2 focus:ring-[#B45309]"
+                  rows="2"
+                ></textarea>
               </div>
 
-              <button type="submit" disabled={loading} className="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition">
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#2C2623] text-[#F4EFE6] py-3 font-bold uppercase tracking-wider hover:bg-[#B45309] transition vintage-btn cursor-pointer"
+              >
                 {loading ? "Caricamento in corso..." : "Carica Fotografia"}
               </button>
             </form>
@@ -231,8 +278,8 @@ export default function AdminDashboard() {
           {/* Colonna Destra: Foto per Tema + Situazione Votanti */}
           <div className="lg:col-span-2 space-y-8">
             {/* Elenco Foto Suddivise per Tema */}
-            <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
-              <h2 className="text-xl font-bold text-slate-800 mb-6">
+            <div className="vintage-card p-6">
+              <h2 className="text-xl font-bold text-[#2C2623] mb-6 uppercase tracking-wide">
                 Foto Caricate per Tema ({photos.length} totali)
               </h2>
 
@@ -240,29 +287,33 @@ export default function AdminDashboard() {
                 {THEMES.map(themeName => {
                   const themePhotos = photosByTheme[themeName] || [];
                   return (
-                    <div key={themeName} className="border border-slate-100 rounded-xl overflow-hidden">
-                      <div className="bg-slate-50 px-4 py-2.5 flex justify-between items-center border-b border-slate-100">
-                        <span className="font-bold text-slate-700 text-sm">{themeName}</span>
-                        <span className="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">
+                    <div key={themeName} className="border-2 border-[#2C2623] bg-[#FFFDF8]">
+                      <div className="bg-[#EAE0D5] px-4 py-2.5 flex justify-between items-center border-b-2 border-[#2C2623]">
+                        <span className="font-bold text-[#2C2623] text-sm uppercase font-mono">{themeName}</span>
+                        <span className="text-xs font-bold bg-[#2C2623] text-[#F4EFE6] px-2.5 py-0.5 font-mono">
                           {themePhotos.length} foto
                         </span>
                       </div>
 
                       {themePhotos.length === 0 ? (
-                        <p className="p-4 text-xs text-slate-400">Nessuna foto caricata in questo tema.</p>
+                        <p className="p-4 text-xs italic text-[#5C5046]">Nessuna foto caricata in questo tema.</p>
                       ) : (
                         <table className="w-full text-left border-collapse">
                           <tbody>
                             {themePhotos.map(p => (
-                              <tr key={p.id} className="border-b last:border-b-0 hover:bg-slate-50 text-sm">
+                              <tr key={p.id} className="border-b border-[#D6CCC2] last:border-b-0 hover:bg-[#F4EFE6] text-sm">
                                 <td className="p-3 w-14">
-                                  <img src={p.imageUrl} alt={p.title} className="w-10 h-10 object-cover rounded-lg" />
+                                  {p.imageUrl ? (
+                                    <img src={p.imageUrl} alt={p.title} className="w-10 h-10 object-cover border border-[#2C2623] sepia-[0.15]" />
+                                  ) : (
+                                    <div className="w-10 h-10 bg-[#EAE0D5] border border-[#2C2623] flex items-center justify-center text-[10px] font-mono text-[#5C5046]">N/A</div>
+                                  )}
                                 </td>
-                                <td className="p-3 font-medium text-slate-800">{p.title}</td>
-                                <td className="p-3 text-slate-600">{p.photographer}</td>
-                                <td className="p-3 text-center font-bold text-indigo-600">{p.realVotes} voti</td>
+                                <td className="p-3 font-bold text-[#2C2623]">{p.title}</td>
+                                <td className="p-3 text-[#5C5046]">{p.photographer || "—"}</td>
+                                <td className="p-3 text-center font-bold font-mono text-[#B45309]">{p.realVotes} voti</td>
                                 <td className="p-3 text-right">
-                                  <button onClick={() => handleDeletePhoto(p.id)} className="text-red-500 hover:text-red-700 p-1">
+                                  <button onClick={() => handleDeletePhoto(p.id)} className="text-red-700 hover:text-red-900 p-1 cursor-pointer">
                                     <Trash2 size={17} />
                                   </button>
                                 </td>
@@ -278,15 +329,15 @@ export default function AdminDashboard() {
             </div>
 
             {/* Situazione Voti Utenti con Nome Google + UID */}
-            <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
-              <h2 className="text-xl font-bold text-slate-800 mb-4 flex items-center">
-                <Users className="mr-2 h-5 w-5 text-indigo-600" /> Situazione Voti Utenti ({votes.length} votanti)
+            <div className="vintage-card p-6">
+              <h2 className="text-xl font-bold text-[#2C2623] mb-4 flex items-center uppercase tracking-wide">
+                <Users className="mr-2 h-5 w-5 text-[#B45309]" /> Situazione Voti Utenti ({votes.length} votanti)
               </h2>
 
-              <div className="overflow-x-auto max-h-80 overflow-y-auto">
+              <div className="overflow-x-auto max-h-80 overflow-y-auto border-2 border-[#2C2623]">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b text-xs uppercase text-slate-500 bg-slate-50 sticky top-0">
+                    <tr className="border-b-2 border-[#2C2623] text-xs uppercase text-[#2C2623] bg-[#EAE0D5] font-mono sticky top-0">
                       <th className="p-3">Utente Google</th>
                       <th className="p-3">UID Utente</th>
                       <th className="p-3 text-center">Voti</th>
@@ -295,19 +346,19 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody>
                     {votes.map(v => (
-                      <tr key={v.id} className="border-b hover:bg-slate-50 text-sm">
+                      <tr key={v.id} className="border-b border-[#D6CCC2] hover:bg-[#F4EFE6] text-sm">
                         <td className="p-3">
-                          <div className="font-semibold text-slate-800">{v.userName || "Nome non registrato"}</div>
-                          {v.userEmail && <div className="text-xs text-slate-400">{v.userEmail}</div>}
+                          <div className="font-bold text-[#2C2623]">{v.userName || "Nome non registrato"}</div>
+                          {v.userEmail && <div className="text-xs text-[#5C5046]">{v.userEmail}</div>}
                         </td>
-                        <td className="p-3 font-mono text-xs text-slate-500">{v.id}</td>
-                        <td className="p-3 text-center font-bold text-indigo-600">
+                        <td className="p-3 font-mono text-xs text-[#5C5046]">{v.id}</td>
+                        <td className="p-3 text-center font-bold font-mono text-[#B45309]">
                           {v.selectedPhotos?.length || 0} / 15
                         </td>
                         <td className="p-3 text-center">
                           <button
                             onClick={() => handleDeleteVote(v.id)}
-                            className="bg-red-50 text-red-600 px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-100 transition"
+                            className="bg-red-100 text-red-800 border border-[#2C2623] px-3 py-1 text-xs font-bold uppercase hover:bg-red-700 hover:text-white transition cursor-pointer font-mono"
                           >
                             Elimina Voto
                           </button>
@@ -316,7 +367,7 @@ export default function AdminDashboard() {
                     ))}
                     {votes.length === 0 && (
                       <tr>
-                        <td colSpan="4" className="p-4 text-center text-slate-400 text-sm">
+                        <td colSpan="4" className="p-4 text-center italic text-[#5C5046] text-sm">
                           Nessun voto registrato finora.
                         </td>
                       </tr>
@@ -329,44 +380,44 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* SCHEDA 2: CLASSIFICHE (GENERALE E PER TEMO) */}
+      {/* SCHEDA 2: CLASSIFICHE (GENERALE E PER TEMA) */}
       {activeTab === "ranking" && (
-        <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+        <div className="vintage-card p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-slate-800 flex items-center">
-                <Trophy className="mr-2.5 h-6 w-6 text-amber-500" /> Classifiche Concorso
+              <h2 className="text-2xl font-bold text-[#2C2623] flex items-center uppercase tracking-wide">
+                <Trophy className="mr-2.5 h-6 w-6 text-[#B45309]" /> Classifiche Concorso
               </h2>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm italic text-[#5C5046] mt-1">
                 Visualizza la classifica generale o filtra per ciascuno dei temi disponibili.
               </p>
             </div>
           </div>
 
           {/* Filtro Temi per le Classifiche */}
-          <div className="mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
-            <div className="flex items-center space-x-2 text-xs font-semibold text-slate-600 uppercase mb-2">
-              <Filter className="w-4 h-4 text-indigo-600" /> <span>Seleziona Categoria Classifica</span>
+          <div className="mb-6 bg-[#EAE0D5] p-4 border-2 border-[#2C2623]">
+            <div className="flex items-center space-x-2 text-xs font-bold text-[#2C2623] uppercase mb-3 font-mono">
+              <Filter className="w-4 h-4 text-[#B45309]" /> <span>Seleziona Categoria Classifica</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setSelectedRankingTheme("Tutte")}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                className={`px-4 py-2 text-sm font-bold uppercase tracking-wider cursor-pointer vintage-btn ${
                   selectedRankingTheme === "Tutte"
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                    ? "bg-[#2C2623] text-[#F4EFE6]"
+                    : "bg-[#FFFDF8] text-[#2C2623] hover:bg-[#D6CCC2]"
                 }`}
               >
-                🏆 Classifica Generale
+                Classifica Generale
               </button>
               {THEMES.map(t => (
                 <button
                   key={t}
                   onClick={() => setSelectedRankingTheme(t)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                  className={`px-4 py-2 text-sm font-bold uppercase tracking-wider cursor-pointer vintage-btn ${
                     selectedRankingTheme === t
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
+                      ? "bg-[#2C2623] text-[#F4EFE6]"
+                      : "bg-[#FFFDF8] text-[#2C2623] hover:bg-[#D6CCC2]"
                   }`}
                 >
                   {t}
@@ -376,10 +427,10 @@ export default function AdminDashboard() {
           </div>
 
           {/* Tabella Classifica Filtrata */}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto border-2 border-[#2C2623]">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b text-xs uppercase text-slate-500 bg-slate-50">
+                <tr className="border-b-2 border-[#2C2623] text-xs uppercase text-[#2C2623] bg-[#EAE0D5] font-mono">
                   <th className="p-4 w-16 text-center">Pos.</th>
                   <th className="p-4 w-20">Foto</th>
                   <th className="p-4">Titolo Opera</th>
@@ -390,34 +441,42 @@ export default function AdminDashboard() {
               </thead>
               <tbody>
                 {filteredRankedPhotos.map((photo, index) => (
-                  <tr key={photo.id} className="border-b hover:bg-slate-50 transition">
-                    <td className="p-4 text-center font-bold">
-                      {index === 0 && <span className="inline-block w-8 h-8 leading-8 rounded-full bg-amber-100 text-amber-700">1°</span>}
-                      {index === 1 && <span className="inline-block w-8 h-8 leading-8 rounded-full bg-slate-200 text-slate-700">2°</span>}
-                      {index === 2 && <span className="inline-block w-8 h-8 leading-8 rounded-full bg-orange-100 text-orange-700">3°</span>}
-                      {index > 2 && <span className="text-slate-500">{index + 1}°</span>}
+                  <tr key={photo.id} className="border-b border-[#D6CCC2] hover:bg-[#F4EFE6] transition">
+                    <td className="p-4 text-center font-bold font-mono">
+                      {index === 0 && <span className="inline-block w-8 h-8 leading-8 border-2 border-[#2C2623] bg-[#FDE68A] text-[#2C2623]">1°</span>}
+                      {index === 1 && <span className="inline-block w-8 h-8 leading-8 border-2 border-[#2C2623] bg-[#E5E7EB] text-[#2C2623]">2°</span>}
+                      {index === 2 && <span className="inline-block w-8 h-8 leading-8 border-2 border-[#2C2623] bg-[#FDBA74] text-[#2C2623]">3°</span>}
+                      {index > 2 && <span className="text-[#5C5046]">{index + 1}°</span>}
                     </td>
                     <td className="p-4">
-                      <img src={photo.imageUrl} alt={photo.title} className="w-14 h-14 object-cover rounded-xl shadow-sm" />
+                      {photo.imageUrl ? (
+                        <img src={photo.imageUrl} alt={photo.title} className="w-14 h-14 object-cover border border-[#2C2623] sepia-[0.15]" />
+                      ) : (
+                        <div className="w-14 h-14 bg-[#EAE0D5] border border-[#2C2623] flex items-center justify-center text-[10px] font-mono text-[#5C5046]">N/A</div>
+                      )}
                     </td>
-                    <td className="p-4 font-bold text-slate-900">{photo.title}</td>
-                    <td className="p-4 text-slate-700">
-                      <div className="font-medium">{photo.photographer}</div>
-                      {photo.classGroup && <div className="text-xs text-slate-400">Classe {photo.classGroup}</div>}
+                    <td className="p-4 font-bold text-[#2C2623]">{photo.title}</td>
+                    <td className="p-4 text-[#5C5046]">
+                      <div className="font-medium text-[#2C2623]">{photo.photographer || "—"}</div>
+                      {photo.classGroup && <div className="text-xs text-[#5C5046]">Classe {photo.classGroup}</div>}
                     </td>
                     <td className="p-4">
-                      <span className="text-xs font-semibold bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-full">
-                        {photo.theme}
-                      </span>
+                      {photo.theme ? (
+                        <span className="text-xs font-bold font-mono uppercase bg-[#EAE0D5] text-[#2C2623] border border-[#2C2623] px-2.5 py-1">
+                          {photo.theme}
+                        </span>
+                      ) : (
+                        <span className="text-xs italic text-[#5C5046]">—</span>
+                      )}
                     </td>
                     <td className="p-4 text-center">
-                      <span className="text-lg font-extrabold text-indigo-600">{photo.realVotes}</span>
+                      <span className="text-lg font-extrabold font-mono text-[#B45309]">{photo.realVotes}</span>
                     </td>
                   </tr>
                 ))}
                 {filteredRankedPhotos.length === 0 && (
                   <tr>
-                    <td colSpan="6" className="p-8 text-center text-slate-400">
+                    <td colSpan="6" className="p-8 text-center italic text-[#5C5046]">
                       Nessuna fotografia presente per questa categoria.
                     </td>
                   </tr>
