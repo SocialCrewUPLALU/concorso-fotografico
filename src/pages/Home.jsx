@@ -15,6 +15,24 @@ export default function Home({ setCurrentView }) {
           Sfoglia la galleria e vota le tue fotografie preferite suddivise nei cinque temi.
         </p>
 
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+            <div className="h-12 w-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-4">
+              <Camera className="h-6 w-6" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-800">I 5 Temi</h3>
+            <p className="mt-2 text-slate-600 text-sm">Edifici, Natura, Luce, Gioia e Strade/Sentieri raccontati dagli obiettivi dei partecipanti.</p>
+          </div>
+
+          <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+            <div className="h-12 w-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+              <Award className="h-6 w-6" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-800">Voto</h3>
+            <p className="mt-2 text-slate-600 text-sm">Seleziona 3 fotografie per ciascun tema (15 scatti in totale) e conferma la tua scelta in modo definitivo.</p>
+          </div>
+        </div>
+
         <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
           <button 
             onClick={() => setCurrentView('gallery')}
@@ -28,24 +46,6 @@ export default function Home({ setCurrentView }) {
           >
             Vota Ora <ArrowRight className="ml-2 h-5 w-5" />
           </button>
-        </div>
-      </div>
-
-      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
-          <div className="h-12 w-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-4">
-            <Camera className="h-6 w-6" />
-          </div>
-          <h3 className="text-xl font-bold text-slate-800">I 5 Temi</h3>
-          <p className="mt-2 text-slate-600 text-sm">Edifici, Natura, Luce, Gioia e Strade/Sentieri raccontati dagli obiettivi dei partecipanti.</p>
-        </div>
-
-        <div className="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
-          <div className="h-12 w-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
-            <Award className="h-6 w-6" />
-          </div>
-          <h3 className="text-xl font-bold text-slate-800">Voto</h3>
-          <p className="mt-2 text-slate-600 text-sm">Seleziona 3 fotografie per ciascun tema (15 scatti in totale) e conferma la tua scelta in modo definitivo.</p>
         </div>
       </div>
     </div>

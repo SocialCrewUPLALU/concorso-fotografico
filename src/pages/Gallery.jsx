@@ -1,11 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
 import { db, collection, getDocs } from '../firebase/config';
+import { X } from 'lucide-react';
 
 const THEMES = ["Tutti", "Edifici / Costruzioni", "Natura", "Luce", "Gioia", "Strade / Sentieri"];
 
 export default function Gallery() {
   const [photos, setPhotos] = useState([]);
   const [selectedTheme, setSelectedTheme] = useState("Tutti");
+  const [selectedPhoto, setSelectedPhoto] = useState(null); // Foto aperta nel lightbox
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -21,6 +23,17 @@ export default function Gallery() {
     };
     fetchPhotos();
   }, []);
+
+  // Chiudi la foto a schermo intero premendo ESC
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPhoto(null);
+    };
+    if (selectedPhoto) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPhoto]);
 
   const filteredPhotos = useMemo(() => {
     if (selectedTheme === "Tutti") return photos;
@@ -38,7 +51,7 @@ export default function Gallery() {
           Galleria del Concorso
         </h1>
         <p className="text-[#5C5046] mt-2 italic">
-          Esplora gli scatti in gara, rigorosamente in forma anonima.
+          Esplora gli scatti in gara in forma anonima. Clicca su una foto per vederla per intero.
         </p>
       </div>
 
@@ -74,7 +87,11 @@ export default function Gallery() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredPhotos.map((photo) => (
-            <div key={photo.id} className="vintage-polaroid flex flex-col">
+            <div
+              key={photo.id}
+              onClick={() => photo.imageUrl && setSelectedPhoto(photo)}
+              className={`vintage-polaroid flex flex-col ${photo.imageUrl ? 'cursor-pointer' : ''}`}
+            >
               {photo.imageUrl ? (
                 <img
                   src={photo.imageUrl}
@@ -109,6 +126,52 @@ export default function Gallery() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Lightbox: Foto aperta per intero */}
+      {selectedPhoto && (
+        <div
+          onClick={() => setSelectedPhoto(null)}
+          className="fixed inset-0 z-50 bg-[#2C2623]/90 flex items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full max-h-[92vh] bg-[#FFFDF8] border-2 border-[#2C2623] p-4 sm:p-6 flex flex-col items-center shadow-2xl"
+          >
+            {/* Pulsante Chiudi */}
+            <button
+              onClick={() => setSelectedPhoto(null)}
+              aria-label="Chiudi immagine"
+              className="absolute -top-4 -right-4 bg-[#2C2623] text-[#F4EFE6] border-2 border-[#F4EFE6] p-2 hover:bg-[#B45309] transition cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Immagine intera senza tagli (object-contain) */}
+            <img
+              src={selectedPhoto.imageUrl}
+              alt={selectedPhoto.title}
+              className="max-w-full max-h-[70vh] w-auto h-auto object-contain border border-[#D6CCC2]"
+            />
+
+            {/* Didascalia */}
+            <div className="w-full text-center mt-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#2C2623]">
+                {selectedPhoto.title}
+              </h3>
+              {selectedPhoto.description && (
+                <p className="text-sm text-[#5C5046] mt-1 italic">
+                  {selectedPhoto.description}
+                </p>
+              )}
+              {selectedPhoto.theme && (
+                <span className="inline-block mt-3 text-xs font-mono uppercase tracking-wider px-2.5 py-1 bg-[#EAE0D5] text-[#2C2623] border border-[#2C2623]">
+                  {selectedPhoto.theme}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>

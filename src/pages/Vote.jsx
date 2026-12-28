@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth, db, collection, getDocs, doc, getDoc, setDoc, serverTimestamp } from '../firebase/config';
-import { CheckCircle, AlertCircle, Send } from 'lucide-react';
+import { CheckCircle, AlertCircle, Send, LogIn } from 'lucide-react';
 
 const THEMES = ["Edifici / Costruzioni", "Natura", "Luce", "Gioia", "Strade / Sentieri"];
 
@@ -35,12 +36,21 @@ export default function Vote() {
     fetchPhotos();
   }, []);
 
+  const handleLogin = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      console.error("Errore durante l'accesso con Google:", error);
+      alert("Impossibile completare l'accesso. Riprova.");
+    }
+  };
+
   const handleSelectPhoto = (theme, photoId) => {
     if (hasVoted) return;
     const currentThemeSelections = selections[theme] || [];
 
     if (currentThemeSelections.includes(photoId)) {
-      // Rimuovi selezione
       setSelections({
         ...selections,
         [theme]: currentThemeSelections.filter(id => id !== photoId)
@@ -50,7 +60,6 @@ export default function Vote() {
         alert("Puoi selezionare al massimo 3 fotografie per questo tema.");
         return;
       }
-      // Verifica unicità globale tra gli altri temi
       const allSelected = Object.values(selections).flat();
       if (allSelected.includes(photoId)) {
         alert("Hai già selezionato questa fotografia in un altro tema.");
@@ -73,7 +82,6 @@ export default function Vote() {
       return;
     }
 
-    // Verifica che tutti i 5 temi abbiano esattamente 3 foto
     for (const theme of THEMES) {
       const count = (selections[theme] || []).length;
       if (count !== 3) {
@@ -90,7 +98,6 @@ export default function Vote() {
     try {
       const allSelectedPhotos = Object.values(selections).flat();
 
-      // Scrittura su Firestore (protetta dalle regole di sicurezza)
       await setDoc(doc(db, "votes", user.uid), {
         userId: user.uid,
         userName: user.displayName || "Utente Google",
@@ -123,9 +130,16 @@ export default function Vote() {
         <div className="vintage-card p-8 text-center">
           <AlertCircle className="h-12 w-12 text-[#B45309] mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-[#2C2623]">Accesso Richiesto</h2>
-          <p className="text-[#5C5046] mt-2 text-sm">
-            Per accedere all'area di votazione è necessario effettuare l'accesso con il proprio account Google dalla barra in alto.
+          <p className="text-[#5C5046] mt-2 text-sm mb-6">
+            Per accedere all'area di votazione è necessario effettuare l'accesso con il proprio account Google.
           </p>
+          <button
+            onClick={handleLogin}
+            className="inline-flex items-center justify-center gap-2 bg-[#2C2623] text-[#F4EFE6] px-6 py-3 font-bold uppercase tracking-wider text-sm hover:bg-[#B45309] transition vintage-btn cursor-pointer"
+          >
+            <LogIn className="w-4 h-4" />
+            <span>Accedi con Google</span>
+          </button>
         </div>
       </div>
     );
@@ -155,8 +169,8 @@ export default function Vote() {
           <span className="inline-block text-xs font-mono uppercase tracking-widest text-[#FDE68A] mb-1">
             Scheda di Voto Ufficiale
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold">Esprimi le tue preferenze</h1>
-          <p className="text-[#EAE0D5] text-sm mt-1 italic">
+          <h1 className="text-2xl sm:text-3xl font-bold text-black">Esprimi le tue preferenze</h1>
+          <p className="text-black text-sm mt-1 italic">
             Seleziona 3 fotografie per ciascuno dei 5 temi (Totale: 15 foto). Le opere sono presentate in forma anonima.
           </p>
         </div>
